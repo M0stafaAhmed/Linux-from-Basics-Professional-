@@ -3,52 +3,108 @@ function render(md,resolveLink=x=>x){
  const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
  const slug=s=>s.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu,"").replace(/\s+/g,"-");
  const inline=s=>{const re=/`([^`]+)`|\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*|\*([^*]+)\*/g;let out="",at=0;for(const m of s.matchAll(re)){out+=esc(s.slice(at,m.index));if(m[1]!==undefined)out+=`<code>${esc(m[1])}</code>`;else if(m[2]!==undefined){const link=resolveLink(m[3]);out+=/^(https:\/\/|#|\.\.?\/)/.test(link)?`<a href="${esc(link)}">${esc(m[2])}</a>`:esc(m[0]);}else if(m[4]!==undefined)out+=`<strong>${esc(m[4])}</strong>`;else out+=`<em>${esc(m[5])}</em>`;at=m.index+m[0].length;}return out+esc(s.slice(at));};
- const out=[],nav=[],used=new Map(),codeBlocks=[],anchors=[];let fence=null,buf=[],list=null;
+ const out=[],nav=[],used=new Map(),codeBlocks=[],anchors=[],headings=[];let fence=null,buf=[],list=null;
  const close=()=>{if(list){out.push(`</${list}>`);list=null;}};
  for(const line of md.replace(/\r\n/g,"\n").split("\n")){
-   if(fence!==null){if(/^```\s*$/.test(line)){const c=buf.join("\n");codeBlocks.push(c);out.push(`<pre><code>${esc(c)}</code></pre>`);fence=null;buf=[];}else buf.push(line);continue;}
+   if(fence!==null){if(/^```\s*$/.test(line)){const c=buf.join("\n");codeBlocks.push(c);out.push(`<figure class="code-block"><figcaption><span class="code-lang">${esc(fence||"text")}</span><button class="copy-code" type="button" hidden>Copy</button></figcaption><pre tabindex="0"><code>${esc(c)}</code></pre></figure>`);fence=null;buf=[];}else buf.push(line);continue;}
    if(/^```/.test(line)){close();fence=line.slice(3);continue;}
    if(!line.trim()){close();continue;}
    const li=line.match(/^(?:([-*+])|(\d+)\.)\s+(.*)$/);if(li){const kind=li[2]?"ol":"ul";if(kind!==list){close();out.push(`<${kind}>`);list=kind;}out.push(`<li>${inline(li[3])}</li>`);continue;}close();
-   const h=line.match(/^(#{1,6})\s+(.*)$/);if(h){let id=slug(h[2]);const n=used.get(id)||0;used.set(id,n+1);if(n)id+=`-${n}`;anchors.push(id);out.push(`<h${h[1].length} id="${id}">${inline(h[2])}</h${h[1].length}>`);if(h[1].length===3)nav.push([id,h[2]]);continue;}
+   const h=line.match(/^(#{1,6})\s+(.*)$/);if(h){let id=slug(h[2]);const n=used.get(id)||0;used.set(id,n+1);if(n)id+=`-${n}`;anchors.push(id);headings.push({id,title:h[2],level:h[1].length});out.push(`<h${h[1].length} id="${id}">${inline(h[2])}</h${h[1].length}>`);if(h[1].length===3)nav.push([id,h[2]]);continue;}
    if(/^---$/.test(line)){out.push("<hr>");continue;}
    if(/^>/.test(line)){out.push(`<blockquote>${inline(line.replace(/^>\s?/,""))}</blockquote>`);continue;}
    if(line==="<aside>"||line==="</aside>"){out.push(line);continue;}
    out.push(`<p>${inline(line)}</p>`);
  }
  close();if(fence!==null)throw Error("Unclosed fenced block");
- return {body:out.join('\n'),codeBlocks,anchors};
+ return {body:out.join('\n'),codeBlocks,anchors,headings};
 }
 
 const pages=JSON.parse(readFileSync("content/manifest.json","utf8"));
 const byId=new Map(pages.map(p=>[p.id,p]));
 if(!pages.length||byId.size!==pages.length||pages.some(p=>!(/^[a-z0-9-]+$/.test(p.id))||(p.parent&&!byId.has(p.parent))))throw Error("Invalid course manifest");
-const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
-const rendered=new Map();
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+const descriptions={"conventions":"Read the conventions used throughout the reference.","navigation-file-ops":"Inspect, find, copy, synchronize and archive files.","text-processing":"Read logs and search or transform configuration text.","users-groups-permissions":"Manage local accounts, groups, ownership and permissions.","processes-resources":"Inspect processes, signals and resource pressure.","systemd":"Operate services, discover units and inspect journal logs.","networking":"Inspect addresses, sockets, connectivity and DNS.","storage":"Understand block devices, filesystem usage and mounts.","packages":"Manage Debian and Ubuntu software packages.","security-access":"Work with SSH, sudo and firewall fundamentals.","troubleshooting":"Follow an inspect-first operational checklist.","pentest-specialization":"Browse separate, authorized security-testing reference sections."};
+const rendered=new Map(),sources=new Map();
 function resolveLink(link,home){
  const match=link.match(/^(?:\.\/content\/|\.\/)([a-z0-9-]+)\.md(#[a-z0-9-]+)?$/);
  return match&&byId.has(match[1])?(home?"./sections/":"./")+match[1]+".html"+(match[2]||""):link;
 }
-for(const p of pages)rendered.set(p.id,render(readFileSync("content/"+p.id+".md","utf8"),link=>resolveLink(link,false)));
-const home=render(readFileSync("Linux-Administration-Reference.md","utf8"),link=>resolveLink(link,true));
+for(const p of pages){const source=readFileSync("content/"+p.id+".md","utf8");sources.set(p.id,source);rendered.set(p.id,render(source,link=>resolveLink(link,false)))}
+const indexSource=readFileSync("Linux-Administration-Reference.md","utf8");
+const intro=render(indexSource.split("## Course sections")[0],link=>resolveLink(link,true));
 const legacy={},counts=new Map();
-for(const p of pages)for(const anchor of rendered.get(p.id).anchors){const base=anchor.replace(/-\d+$/,"");const n=counts.get(base)||0;counts.set(base,n+1);legacy[n?base+"-"+n:base]="./sections/"+p.id+".html#"+anchor;}
-function layout(title,body,current){
- const isHome=!current,prefix=isHome?"./":"../",href=id=>prefix+"sections/"+id+".html";
- const navLink=p=>'<a'+(p.parent?' class="sub"':'')+(current&&current.id===p.id?' aria-current="page"':'')+' href="'+href(p.id)+'">'+esc(p.title)+'</a>';
- const nav='<a href="'+prefix+'index.html"'+(isHome?' aria-current="page"':'')+'>Course home</a><h2>Linux administration</h2>'+pages.filter(p=>p.group==="core").map(navLink).join("")+'<h2>Security specialization</h2>'+pages.filter(p=>p.group==="specialization").map(navLink).join("");
- const i=current?pages.findIndex(p=>p.id===current.id):-1,kids=current?pages.filter(p=>p.parent===current.id):[];
- const children=kids.length?'<h3>Specialization sections</h3><div class="module-links">'+kids.map(p=>'<a href="'+href(p.id)+'">'+esc(p.title)+'</a>').join("")+'</div>':"";
- const pager=current?'<div class="page-nav" aria-label="Page navigation">'+(i>0?'<a href="'+href(pages[i-1].id)+'">← '+esc(pages[i-1].title)+'</a>':'<a href="../index.html">← Course home</a>')+(i+1<pages.length?'<a href="'+href(pages[i+1].id)+'">'+esc(pages[i+1].title)+' →</a>':'<a href="../index.html">Course home →</a>')+'</div>':"";
- const breadcrumb=current?'<p class="breadcrumbs"><a href="../index.html">Course home</a> / '+(current.parent?'<a href="'+href(current.parent)+'">'+esc(byId.get(current.parent).title)+'</a> / ':'')+esc(current.title)+'</p>':"";
- const redirect=isHome?'<script>(function(){const routes='+JSON.stringify(legacy)+';let key;try{key=decodeURIComponent(location.hash.slice(1))}catch(_){return}if(Object.prototype.hasOwnProperty.call(routes,key))location.replace(routes[key]);})();</script>':"";
- return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(title)+' | Linux Administration Reference</title><link rel="stylesheet" href="'+prefix+'assets/styles.css"></head><body><a class="skip" href="#reference">Skip to content</a><header><div class="eyebrow">Linux Admin I → Linux Admin II</div><div class="brand"><a href="'+prefix+'index.html">Linux Administration Reference</a></div><p>Practical commands, operations, troubleshooting and authorized security testing.</p><a class="tool" href="'+prefix+'tools/sudoers-rule-explorer.html">Interactive Sudoers Rule Explorer</a></header><div class="layout"><nav class="course-nav" aria-label="Course sections">'+nav+'</nav><main id="reference">'+breadcrumb+body+children+pager+'</main></div><footer>Source: <a href="https://github.com/M0stafaAhmed/Linux-from-Basics-Professional-">Linux from Basics to Professional</a> · <a href="https://github.com/M0stafaAhmed/Linux-from-Basics-Professional-/blob/main/LICENSE">License and permissions</a>. Educational reference; confirm authorization and review commands before running them.</footer>'+redirect+'</body></html>';
+for(const p of pages)for(const anchor of rendered.get(p.id).anchors){const base=anchor.replace(/-\d+$/,"");const n=counts.get(base)||0;counts.set(base,n+1);legacy[n?base+"-"+n:base]="./sections/"+p.id+".html#"+anchor}
+const core=pages.filter(p=>p.group==="core"),special=pages.filter(p=>p.group==="specialization"&&p.parent),total=Array.from(rendered.values()).reduce((n,p)=>n+p.codeBlocks.length,0);
+const number=n=>String(n).padStart(2,"0");
+const groupName=p=>p.group==="core"?"Linux administration":"Security specialization";
+function header(prefix){return '<header class="topbar"><div class="top-inner"><a class="brand" href="'+prefix+'index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span><strong>Linux Administration</strong><small>From basics to professional</small></span></a><div class="top-actions"><a class="control source-link" href="https://github.com/M0stafaAhmed/Linux-from-Basics-Professional-">Source</a><button class="control" type="button" data-theme-toggle hidden>Light mode</button></div></div></header>'}
+function nav(current,prefix){
+ const link=p=>'<a'+(p.parent?' class="sub"':'')+(current&&current.id===p.id?' aria-current="page"':'')+' href="'+prefix+'sections/'+p.id+'.html"><span class="nav-num">'+number((p.parent?special:core).indexOf(p)+1)+'</span><span>'+esc(p.title)+'</span></a>';
+ const overview=pages.find(p=>p.id==="pentest-specialization");
+ return '<a href="'+prefix+'index.html"'+(!current?' aria-current="page"':'')+'>Course home</a><span class="nav-label">Core reference</span>'+core.map(link).join("")+'<details class="nav-group"'+(current&&current.group==="specialization"?" open":"")+'><summary>Security specialization</summary><a href="'+prefix+'sections/'+overview.id+'.html"'+(current&&current.id===overview.id?' aria-current="page"':'')+'>Track overview</a>'+special.map(link).join("")+'</details>';
 }
-const outputs=new Map([["index.html",layout("Course home",home.body+'<p id="sudo"><a href="./sections/security-access.html#sudo">Go to the sudo lesson</a></p>',null)]]);
-for(const p of pages)outputs.set("sections/"+p.id+".html",layout(p.title,rendered.get(p.id).body,p));
-const examples=Array.from(rendered.values()).reduce((n,p)=>n+p.codeBlocks.length,0);
-if(!examples)throw Error("No command examples");
+function shell(title,current,body){
+ const prefix=current?"../":"./",links=nav(current,prefix);
+ const redirect=!current?'<script>(function(){const routes='+JSON.stringify(legacy)+';let key;try{key=decodeURIComponent(location.hash.slice(1))}catch(_){return}if(Object.prototype.hasOwnProperty.call(routes,key))location.replace(routes[key]);})();</script>':"";
+ return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Linux administration reference and authorized security specialization."><title>'+esc(title)+' | Linux Administration Reference</title><link rel="stylesheet" href="'+prefix+'assets/styles.css"><script defer src="'+prefix+'assets/ui.js"></script></head><body><a class="skip" href="#reference">Skip to content</a>'+header(prefix)+'<div class="layout"><nav class="course-nav" aria-label="Course sections">'+links+'</nav><div class="workspace"><details class="mobile-nav"><summary>Course navigation</summary><nav aria-label="Mobile course sections">'+links+'</nav></details><main id="reference">'+body+'</main></div></div><footer class="site-footer">Educational reference · Confirm authorization and review commands before running them. <a href="https://github.com/M0stafaAhmed/Linux-from-Basics-Professional-/blob/main/LICENSE">License and permissions</a></footer><div id="ui-status" class="sr-only" role="status" aria-live="polite"></div>'+redirect+'</body></html>';
+}
+function card(p,prefix){
+ const n=rendered.get(p.id).codeBlocks.length,index=p.parent?special.indexOf(p)+1:core.indexOf(p)+1;
+ const description=descriptions[p.id]||"Authorized security-testing reference.";
+ return '<a class="module-card" data-search="'+esc(p.title+" "+description)+'" href="'+prefix+'sections/'+p.id+'.html"><div class="card-top"><span>'+number(index)+' / '+(p.parent?"SPECIALIST":"CORE")+'</span><span aria-hidden="true">↗</span></div><h3>'+esc(p.title)+'</h3><p>'+esc(description)+'</p><span class="card-meta">'+n+' command '+(n===1?"example":"examples")+'</span></a>';
+}
+function home(){
+ const scope=intro.body.replace(/<h1[^>]*>.*?<\/h1>/,"");
+ return '<section class="hero" aria-labelledby="course-title"><div><span class="eyebrow">Linux Admin I → Linux Admin II</span><h1 id="course-title">Linux administration.<br>From basics to professional.</h1><p>Practical commands, operations, troubleshooting and authorized security testing — organized into independent reference modules.</p><div class="hero-actions"><a class="button primary" href="./sections/'+core[0].id+'.html">Start with the basics →</a><a class="button" href="#course-catalog">Browse sections</a></div></div><div class="terminal-visual" aria-hidden="true"><div class="terminal-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>reference / overview</span></div><div class="terminal-lines"><div><span class="prompt">$</span> ls course/</div><div class="terminal-muted">administration/ &nbsp; specialization/</div><div><span class="prompt">$</span> sections --count</div><div><b>'+core.length+'</b> core modules</div><div><b>'+special.length+'</b> specialist sections</div><div><b>'+total+'</b> command examples</div><div><span class="prompt">$</span> <b>learn --inspect-first</b></div></div></div></section><div class="metrics"><div class="metric"><strong>'+core.length+'</strong><span>Core sections</span></div><div class="metric"><strong>'+special.length+'</strong><span>Specialist sections</span></div><div class="metric"><strong>'+total+'</strong><span>Command examples</span></div></div><div class="scope-note">'+scope+'</div><div id="course-catalog"><div id="catalog-filter" class="catalog-filter" hidden><label for="module-filter">Find a reference section</label><input id="module-filter" type="search" placeholder="e.g. networking, sudo, storage" autocomplete="off"><p id="filter-result" aria-live="polite"></p></div><section data-catalog-group><div class="section-heading"><h2>Linux administration</h2><span>Core reference · '+core.length+' sections</span></div><div class="catalog-grid">'+core.map(p=>card(p,"./")).join("")+'</div></section><section data-catalog-group><div class="section-heading"><h2>Security specialization</h2><a href="./sections/pentest-specialization.html">Track overview →</a></div><p class="scope-note">Separate reference tracks for authorized security testing. These are not required to complete the administration material.</p><div class="catalog-grid">'+special.map(p=>card(p,"./")).join("")+'</div></section></div><section class="tool-callout"><div><h2>Sudoers Rule Explorer</h2><p>Interactive reference for subjects, hosts, run-as identities and commands.</p></div><a class="button" href="./tools/sudoers-rule-explorer.html">Open explorer →</a></section><p id="sudo"><a href="./sections/security-access.html#sudo">Go to the sudo lesson</a></p>';
+}
+function lesson(p){
+ const item=rendered.get(p.id),first=item.headings[0];
+ if(!first)throw Error("Module has no heading: "+p.id);
+ let body=item.body.replace(new RegExp('<h[1-6] id="'+first.id+'">[\\s\\S]*?<\\/h[1-6]>'),"");
+ body=body.replace(/<h4(?=\s|>)/g,"<h2").replace(/<\/h4>/g,"</h2>").replace(/<h5(?=\s|>)/g,"<h3").replace(/<\/h5>/g,"</h3>");
+ const siblings=p.group==="core"?core:(p.parent?special:[pages.find(x=>x.id==="pentest-specialization"),...special]);
+ const i=siblings.indexOf(p),prev=i>0?siblings[i-1]:null,next=i+1<siblings.length?siblings[i+1]:null;
+ const children=pages.filter(x=>x.parent===p.id);
+ const pager='<nav class="page-nav" aria-label="Page navigation"><a href="'+(prev?'./'+prev.id+'.html':'../index.html')+'"><small>← '+(prev?"Previous section":"Course home")+'</small><strong>'+esc(prev?prev.title:"Course home")+'</strong></a><a href="'+(next?'./'+next.id+'.html':'../index.html')+'"><small>'+(next?"Next section":"Course home")+' →</small><strong>'+esc(next?next.title:"Course home")+'</strong></a></nav>';
+ const crumbs='<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Course home</a><span aria-hidden="true">/</span>'+(p.parent?'<a href="./'+p.parent+'.html">Specialization</a><span aria-hidden="true">/</span>':"")+'<span>'+esc(p.title)+'</span></nav>';
+ const toc=item.headings.slice(1);
+ const count=item.codeBlocks.length;
+ return crumbs+'<header class="lesson-header"><span class="kicker">'+esc(groupName(p))+' · '+(p.id==="pentest-specialization"?"Track overview":"Section "+number(i+1)+" / "+number(siblings.length))+'</span><h1 id="'+esc(first.id)+'">'+esc(p.title)+'</h1>'+(descriptions[p.id]?'<p>'+esc(descriptions[p.id])+'</p>':"")+'<div class="lesson-meta"><span>'+count+' command '+(count===1?"example":"examples")+'</span><span>'+Math.max(0,item.headings.length-1)+' subsections</span><span>Reference material</span></div></header><div class="reading-grid"><article class="lesson-body">'+body+(children.length?'<h2>Specialization sections</h2><div class="catalog-grid">'+children.map(x=>card(x,"../")).join("")+'</div>':"")+pager+'</article>'+(toc.length?'<aside class="page-toc"><details open><summary>On this page</summary>'+toc.map(x=>'<a'+(x.level>4?' class="nested"':'')+' href="#'+esc(x.id)+'">'+esc(x.title)+'</a>').join("")+'</details></aside>':"")+'</div>';
+}
+const outputs=new Map([["index.html",shell("Course home",null,home())]]);
+for(const p of pages)outputs.set("sections/"+p.id+".html",shell(p.title,p,lesson(p)));
+const explorer=readFileSync("tools/sudoers-rule-explorer.html","utf8");
+outputs.set("tools/sudoers-rule-explorer.html",explorer);
+outputs.set("assets/styles.css",readFileSync("site/styles.css","utf8"));
+outputs.set("assets/ui.js",readFileSync("site/ui.js","utf8"));
+function normalize(path){const parts=[];for(const part of path.split("/")){if(!part||part===".")continue;if(part===".."){if(!parts.length)throw Error("Route escapes output: "+path);parts.pop()}else parts.push(part)}return parts.join("/")}
+function verify(){
+ let checked=0,exampleCount=0;
+ for(const [path,html] of outputs){if(!path.endsWith(".html"))continue;
+   const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+   if(new Set(ids).size!==ids.length)throw Error("Duplicate ID: "+path);
+   if((html.match(/<h1\b/g)||[]).length!==1)throw Error("Expected single H1: "+path);
+   for(const m of html.matchAll(/<(?:a|link|script)\b[^>]*\b(?:href|src)="([^"]+)"/g)){
+     const link=m[1];if(/^https:\/\//.test(link))continue;
+     const [rel,hash]=link.split("#"),dest=rel?normalize(path.slice(0,path.lastIndexOf("/")+1)+rel):path;
+     if(!outputs.has(dest)||hash&&!outputs.get(dest).includes('id="'+hash+'"'))throw Error("Broken internal route: "+path+" -> "+link);
+     checked++;
+   }
+ }
+ for(const p of pages){
+   const expected=[...sources.get(p.id).matchAll(/^\x60\x60\x60[^\n]*\n([\s\S]*?)^\x60\x60\x60\s*$/gm)].map(m=>m[1].replace(/\n$/,""));
+   const actual=[...outputs.get("sections/"+p.id+".html").matchAll(/<pre tabindex="0"><code>([\s\S]*?)<\/code><\/pre>/g)].map(m=>m[1]);
+   if(JSON.stringify(actual)!==JSON.stringify(expected.map(esc)))throw Error("Command rendering changed: "+p.id);
+   exampleCount+=actual.length;
+ }
+ if(exampleCount!==total||!total)throw Error("Example total mismatch");
+ for(const link of Object.values(legacy)){const [path,hash]=link.split("#");if(!outputs.get(normalize(path))?.includes('id="'+hash+'"'))throw Error("Broken legacy route: "+link)}
+ if((explorer.match(/href="\.\.\/sections\/security-access\.html#sudo"/g)||[]).length!==2)throw Error("Explorer return routes missing");
+ return {checked,exampleCount};
+}
+const verification=verify();
 rmSync("dist",{recursive:true,force:true});mkdirSync("dist/sections",{recursive:true});mkdirSync("dist/assets",{recursive:true});mkdirSync("dist/tools",{recursive:true});
-for(const [path,html] of outputs)writeFileSync("dist/"+path,html,"utf8");
-copyFileSync("site/styles.css","dist/assets/styles.css");copyFileSync("tools/sudoers-rule-explorer.html","dist/tools/sudoers-rule-explorer.html");
-console.log("Rendered "+pages.length+" independent course pages and "+examples+" fenced command examples.");
+for(const [path,content] of outputs)writeFileSync("dist/"+path,content,"utf8");
+console.log("Rendered "+pages.length+" independent course pages and "+total+" fenced command examples.");
+console.log("Phase 2 verification: "+verification.checked+" internal routes/assets/fragments and "+verification.exampleCount+" exact rendered code blocks; all page headings and legacy routes valid.");
