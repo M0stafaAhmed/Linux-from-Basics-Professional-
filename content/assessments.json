@@ -1,0 +1,733 @@
+{
+  "version": 1,
+  "lessons": {
+    "conventions": [
+      [
+        "A command exits 0 after an authorized change. What establishes the intended outcome?",
+        "Repeat the original observation and check the expected state.",
+        "Record exit 0 as proof of success.",
+        "Repeat the change with sudo.",
+        "Exit status is useful evidence but does not guarantee the intended state."
+      ],
+      [
+        "You find an unfamiliar privileged command in a lesson. What should you do first?",
+        "Inspect its manual, target and side effects in a disposable lab.",
+        "Run it on the host to learn the effect.",
+        "Replace its target with / to broaden coverage.",
+        "The conventions lesson requires inspect-first scope and least privilege."
+      ]
+    ],
+    "linux-system-model": [
+      [
+        "uname reports a version different from /etc/os-release. What explains this?",
+        "Kernel and distribution have separate release identities.",
+        "The distribution metadata must be corrupt.",
+        "The shell has modified the kernel version.",
+        "uname reports kernel information; os-release identifies the distribution."
+      ],
+      [
+        "A container's PID 1 is an application wrapper. What follows?",
+        "Systemd-dependent operations may not apply in this environment.",
+        "The Linux kernel is absent.",
+        "Every service is disabled.",
+        "Containers can share the host kernel without a full service manager."
+      ]
+    ],
+    "shell-fundamentals": [
+      [
+        "A filename variable contains spaces. Which invocation preserves one filename argument?",
+        "ls -- \"$name\"",
+        "ls -- $name",
+        "ls -- '$name'",
+        "Double quotes expand the variable while preventing ordinary splitting and globbing."
+      ],
+      [
+        "In Bash, false | true returns 0 with default pipeline handling. What changes with pipefail?",
+        "The pipeline returns a nonzero status from the failing stage.",
+        "Both commands are skipped.",
+        "Only stderr is piped.",
+        "pipefail exposes a nonzero stage status rather than only the final command's success."
+      ]
+    ],
+    "navigation-file-ops": [
+      [
+        "Two filenames have the same device and inode. What is supported?",
+        "They are names for the same filesystem object.",
+        "They must be independent backup copies.",
+        "One must be a symlink.",
+        "Hard links share inode identity within a filesystem."
+      ],
+      [
+        "An archive was created successfully. What is the best recovery check?",
+        "Extract into a separate directory and compare required bytes and metadata.",
+        "Check its filename ends in .tgz.",
+        "Delete the source and assume the archive works.",
+        "Restore testing establishes recoverability beyond creation."
+      ]
+    ],
+    "text-processing": [
+      [
+        "A log message contains ERROR, but its second field is INFO. Which test counts severity correctly?",
+        "awk '$2==\"ERROR\"' events.log",
+        "grep -F ERROR events.log",
+        "wc -w events.log",
+        "A field-based predicate distinguishes severity from message text."
+      ],
+      [
+        "diff returns 1 after generating a candidate config. What does that usually mean?",
+        "The files differ.",
+        "The disk is necessarily failing.",
+        "The candidate is already installed.",
+        "diff status 1 represents differences; review them before deployment."
+      ]
+    ],
+    "users-groups-permissions": [
+      [
+        "A directory permits read but not search for a user. What can fail?",
+        "Accessing an entry by its pathname.",
+        "Listing every name is necessarily impossible.",
+        "The file owner automatically becomes root.",
+        "Directory search permission is needed for pathname traversal."
+      ],
+      [
+        "A normal file is requested with mode 666 and umask 027, without overriding ACLs. What mode is expected?",
+        "640",
+        "750",
+        "666",
+        "The mask removes group write and all other permissions; it does not add execute bits."
+      ]
+    ],
+    "processes-resources": [
+      [
+        "A task appears in state Z. What is the correct interpretation?",
+        "It has exited and awaits reaping by its parent.",
+        "It is actively consuming a full CPU core.",
+        "SIGKILL will reliably remove its process table entry.",
+        "A zombie is already terminated; its parent must reap it."
+      ],
+      [
+        "Load average is elevated but CPU use is not saturated. What is plausible?",
+        "Uninterruptible work can contribute to Linux load.",
+        "Load is always the CPU utilization percentage.",
+        "The machine has no runnable tasks.",
+        "Load includes runnable and certain blocked tasks."
+      ]
+    ],
+    "foundations-capstone": [
+      [
+        "The fixture contains two ERROR severity records and an INFO message containing ERROR. What count should the severity summary show?",
+        "2",
+        "3",
+        "5",
+        "Use the severity field rather than a substring match."
+      ],
+      [
+        "The final comparison finds the restored config differs. What result should be recorded?",
+        "Recovery verification failed; investigate before claiming success.",
+        "Pass because tar exited successfully.",
+        "Pass because the original still exists.",
+        "A failed independent recovery oracle invalidates the pass claim."
+      ]
+    ],
+    "systemd": [
+      [
+        "A unit is enabled and inactive. Is that contradictory?",
+        "No; boot enablement and current activity differ.",
+        "Yes; enabled always means running.",
+        "Yes; inactive units cannot be installed.",
+        "Enablement is installation/boot linkage; activity is runtime state."
+      ],
+      [
+        "After=database.service is configured. Does that alone pull in the database?",
+        "No; it orders units if both are in the transaction.",
+        "Yes; it implies Requires.",
+        "Yes; it proves readiness.",
+        "Ordering, dependency and readiness are distinct properties."
+      ]
+    ],
+    "scheduled-automation": [
+      [
+        "A timer is active with a NEXT value, but its result file is stale. What should you inspect?",
+        "The paired service, execution result and logs.",
+        "Assume the most recent job succeeded.",
+        "Enable another timer with the same task.",
+        "Timer state does not prove job success."
+      ],
+      [
+        "A cooperative lock is held by the first job. What should the second instance do in the lab?",
+        "Refuse overlap with the documented status.",
+        "Truncate the result file before waiting.",
+        "Delete the other process's lock and proceed.",
+        "The lab uses flock to prevent cooperating jobs from overlapping."
+      ]
+    ],
+    "networking": [
+      [
+        "A service listens on 127.0.0.1 only. What follows?",
+        "A listener exists locally; direct remote reachability is not established.",
+        "It is accessible from all interfaces.",
+        "DNS is necessarily misconfigured.",
+        "Loopback binding and external reachability are separate."
+      ],
+      [
+        "An HTTP request returns 403. Which conclusion is supported?",
+        "An application response was received; authorization failed or was refused.",
+        "TCP necessarily failed.",
+        "The DNS record must be absent.",
+        "HTTP status is application-layer evidence, not proof of a network failure."
+      ]
+    ],
+    "storage": [
+      [
+        "df shows a full filesystem while du reports less usage. What should you investigate?",
+        "Inodes, inaccessible paths and deleted-open files, among other accounting differences.",
+        "Immediately format the device.",
+        "Treat df and du as measuring identical things.",
+        "Filesystem accounting and reachable file allocation differ."
+      ],
+      [
+        "fstab syntax verification passes. What remains unproved?",
+        "The actual boot-time mount and dependent service behavior.",
+        "Whether the file has any syntax at all.",
+        "Whether RAID replaces a backup.",
+        "Runtime device availability, timing and policy can still cause mount failure."
+      ]
+    ],
+    "packages": [
+      [
+        "apt update succeeds. What changed?",
+        "Available-package metadata, not necessarily installed package versions.",
+        "All packages were upgraded.",
+        "All configuration files were removed.",
+        "Metadata refresh and package installation are separate operations."
+      ],
+      [
+        "An upgrade simulation proposes unexpected removals. What next?",
+        "Review dependencies and compatibility before any actual transaction.",
+        "Proceed with -y to resolve ambiguity.",
+        "Delete dpkg lock files.",
+        "Simulation provides a reviewable plan, not authorization to execute it."
+      ]
+    ],
+    "security-access": [
+      [
+        "sshd -t passes before a remote configuration change. What is still required?",
+        "Test actual intended login and recovery access while retaining a known-good session.",
+        "Close the old session immediately.",
+        "Disable host-key checking.",
+        "Syntax validation does not prove access or server identity."
+      ],
+      [
+        "sudo -n fails. What can explain the result besides a policy denial?",
+        "Authentication may be required.",
+        "The command necessarily changed root ownership.",
+        "The firewall necessarily blocked sudo.",
+        "Noninteractive failure may reflect unavailable authentication."
+      ]
+    ],
+    "logging-observability": [
+      [
+        "Two log sources have different clock offsets. What is needed before causal ordering?",
+        "Normalize timestamps and preserve offset uncertainty and original records.",
+        "Sort raw timestamps and assume clocks match.",
+        "Discard the earlier source.",
+        "Printed times are only comparable after accounting for clock context."
+      ],
+      [
+        "A rotated log has been renamed, but the writer retains its file descriptor. What follows?",
+        "The process may still write to the renamed file.",
+        "The process must automatically reopen the new path.",
+        "All prior records are lost.",
+        "Reopening is application-specific; file renaming alone is insufficient."
+      ]
+    ],
+    "backup-recovery": [
+      [
+        "A backup job ran daily but its last usable archive is three days old. What matters for RPO?",
+        "The actual recoverable data timestamp.",
+        "The configured schedule alone.",
+        "The archive filename length.",
+        "RPO is acceptable data loss in time, not a schedule guarantee."
+      ],
+      [
+        "A database archive hash is valid. What is still unproved?",
+        "Application consistency and successful restoration.",
+        "Byte integrity relative to that digest.",
+        "Whether the digest is formatted as hex.",
+        "A hash does not prove a usable database recovery."
+      ]
+    ],
+    "troubleshooting": [
+      [
+        "A config checker returns 2 for missing file and 3 for invalid mode. What is the appropriate next step?",
+        "Use the distinct stderr/status evidence to test the matching hypothesis.",
+        "Restart all services for both outcomes.",
+        "Treat all nonzero codes as identical.",
+        "Discriminating evidence supports a narrow correction."
+      ],
+      [
+        "An application works after a change. Why repeat a negative control?",
+        "To check that unintended or forbidden behavior remains prevented.",
+        "To prove no future incident can occur.",
+        "To increase the number of commands executed.",
+        "Positive health alone does not rule out regressions."
+      ]
+    ],
+    "administration-capstone": [
+      [
+        "A repaired config passes validation but an unrelated data hash changed. What should happen?",
+        "Fail the change-scope gate and investigate.",
+        "Mark the change complete because the config is correct.",
+        "Replace the expected digest without review.",
+        "Unrelated-data integrity is an independent invariant."
+      ],
+      [
+        "PID 1 is not systemd in the test container. How should live timer execution be scored?",
+        "Untested or blocked by environment; run in an appropriate VM.",
+        "Pass based on calendar syntax.",
+        "Fail the entire Linux kernel.",
+        "Manager-dependent evidence requires the actual manager environment."
+      ]
+    ],
+    "pentest-specialization": [
+      [
+        "A tool reports a suspected weakness but prerequisites are missing. How should the impact claim be classified?",
+        "Hypothetical until the required evidence exists.",
+        "Confirmed because a tool reported it.",
+        "Blocked because it was not tested.",
+        "Separate observations, hypotheses, tested denials and untested paths."
+      ],
+      [
+        "Which deliverable establishes more than a multiple-choice result?",
+        "A reproducible owned-lab exercise with artifacts and independent retest.",
+        "A screenshot of a completed quiz.",
+        "A list of installed tools.",
+        "Practical capability needs observed behavior and evidence."
+      ]
+    ],
+    "pentest-ios": [
+      [
+        "A source entitlement plist contains a development flag. What proves release authority?",
+        "The effective signed entitlements of the exact tested release.",
+        "The source plist alone.",
+        "The app's icon and bundle name.",
+        "Source declarations can differ from final signed policy."
+      ],
+      [
+        "A simulator test passes for a device-lock requirement. What remains necessary?",
+        "Relevant physical-device evidence when hardware or lock behavior matters.",
+        "Assume hardware protection is identical.",
+        "Disable the lock to simplify the test.",
+        "Simulator coverage does not establish all physical-device properties."
+      ]
+    ],
+    "pentest-desktop-applications": [
+      [
+        "A normal user cannot see an administrative setting in the client. What is the relevant security boundary?",
+        "The privileged helper's authorization and actual resulting state.",
+        "The visibility of the settings button.",
+        "The color of the application's toolbar.",
+        "The receiving privileged endpoint must enforce caller and operation authorization."
+      ],
+      [
+        "A trace shows a process opened a protected file. What is not yet demonstrated?",
+        "That protected contents were returned to an unauthorized requester.",
+        "That an open event was recorded.",
+        "That tracing observed a path.",
+        "An open operation is not independently proof of disclosure."
+      ]
+    ],
+    "pentest-reverse-engineering": [
+      [
+        "An optimized binary has a different instruction sequence but the same known output. What is supported?",
+        "Equivalent observed behavior for the tested inputs.",
+        "Every execution path is identical.",
+        "A changed hash proves malicious behavior.",
+        "Compiler transformations can preserve tested semantics while changing layout and instructions."
+      ],
+      [
+        "strings -t x prints a hex location. What does it represent?",
+        "A file offset, not necessarily a runtime address.",
+        "Always the current process's virtual address.",
+        "Always the source line number.",
+        "File offsets and virtual/runtime addresses are distinct coordinates."
+      ]
+    ],
+    "pentest-malware-development": [
+      [
+        "A benign simulator emits a marker and exits 0. What remains to verify?",
+        "Collector ingestion, correlation and detection decision.",
+        "Every malware technique is detected.",
+        "The marker is a real incident.",
+        "Emission and downstream observation are separate stages."
+      ],
+      [
+        "Two events share an ID but disagree in content. What is appropriate?",
+        "Preserve the conflict and apply an explicit deduplication policy.",
+        "Silently discard all disagreement.",
+        "Count both as confirmed malicious events.",
+        "Conflicting duplicates need provenance and interpretation."
+      ]
+    ],
+    "pentest-malware-reverse-engineering": [
+      [
+        "The benign specimen contains an imported file-writing function. What would prove it used that path?",
+        "Observed relevant execution/file effect, correlated with the process.",
+        "The import alone.",
+        "The filename extension.",
+        "Static references suggest possibilities, while runtime observations establish tested behavior."
+      ],
+      [
+        "A rule matches a training ELF but not the text lookalike. What is established?",
+        "The rule distinguishes those tested fixtures.",
+        "It identifies every sample in a malware family.",
+        "It proves the matched file executed.",
+        "Rule matches establish pattern agreement, not behavior or broad attribution."
+      ]
+    ],
+    "pentest-cloud": [
+      [
+        "A service identity has a deployment grant but no observed data-plane read. What is proved?",
+        "The grant, not downstream data access.",
+        "Database disclosure.",
+        "All permissions in the cloud account.",
+        "Management authority and data access require distinct evidence."
+      ],
+      [
+        "An encrypted object has a read grant, but the required key use is denied. What should be evaluated?",
+        "The separate resource, key and request-context gates.",
+        "Assume encryption alone prevents all access.",
+        "Assume any read grant bypasses key policy.",
+        "Effective access depends on the applicable provider and layered permissions."
+      ]
+    ],
+    "pentest-containers-kubernetes": [
+      [
+        "A Kubernetes authorization query allows a request. What can still reject it?",
+        "Admission policy or later runtime conditions.",
+        "Nothing; authorization guarantees execution.",
+        "An image tag always establishes admission.",
+        "Authorization and admission are separate stages."
+      ],
+      [
+        "A running workload has a non-root UID but no capability evidence. What is the right claim?",
+        "UID restriction observed; capabilities remain unverified.",
+        "Complete workload isolation proven.",
+        "All namespaces are protected.",
+        "A single observed setting does not establish full runtime restrictions."
+      ]
+    ],
+    "pentest-iot-embedded": [
+      [
+        "A firmware archive contains debug=false. What does that establish?",
+        "The stored fixture value, not necessarily effective runtime policy.",
+        "The real device cannot expose debug interfaces.",
+        "Anti-rollback is enabled.",
+        "Defaults can be overridden or unused at runtime."
+      ],
+      [
+        "A signed older firmware artifact exists. What proves anti-rollback enforcement?",
+        "An approved verification result under the device's actual rollback policy.",
+        "Signature presence alone.",
+        "Successful archive extraction.",
+        "Authenticity and version policy are separate controls."
+      ]
+    ],
+    "pentest-recon-enumeration": [
+      [
+        "An endpoint is open from one approved source and filtered from another. What should you compare?",
+        "Source, time, protocol and applicable policy revision.",
+        "Assume one report is fabricated.",
+        "Declare all other ports open.",
+        "Source-dependent filtering and deployment changes are possible."
+      ],
+      [
+        "An approved DNS name resolves to excluded shared infrastructure. What is the correct action?",
+        "Keep the excluded asset outside the test scope.",
+        "Expand the scope automatically.",
+        "Treat private addressing as permission.",
+        "Asset discovery is not authorization."
+      ]
+    ],
+    "pentest-web": [
+      [
+        "A cross-tenant request returns 200 but independent storage evidence shows no write. What is supported?",
+        "A response anomaly; integrity impact is not demonstrated.",
+        "A confirmed unauthorized mutation.",
+        "Administrative escalation is proved.",
+        "Response codes and persisted state require separate evidence."
+      ],
+      [
+        "The W52 catalog is repaired but direct object ownership enforcement remains broken. What must be retested?",
+        "Direct cross-object access independently of catalog visibility.",
+        "Only the repaired catalog.",
+        "Only the application's homepage.",
+        "Metadata disclosure and direct object authorization are independent controls."
+      ]
+    ],
+    "pentest-android": [
+      [
+        "An activity is exported in the merged manifest. Is it necessarily vulnerable?",
+        "No; assess caller authorization and protected behavior.",
+        "Yes; all exported components expose data.",
+        "No; exported components cannot receive external input.",
+        "Exported describes reachability, not whether access enforcement is correct."
+      ],
+      [
+        "A screenshot shows a prior user's record after account switch. What is a useful next check?",
+        "Independent cache/storage evidence and an account-switch regression.",
+        "Assume the backend was compromised.",
+        "Delete the screenshot and mark pass.",
+        "Distinguish stale UI, cached data and backend access."
+      ]
+    ],
+    "pentest-wireless": [
+      [
+        "An AP supports WPA3 but the approved client negotiated a transition mode. What should be recorded?",
+        "Configured, advertised and negotiated properties separately.",
+        "All clients use WPA3.",
+        "The client has necessarily disclosed its password.",
+        "Capability does not establish actual negotiated protection."
+      ],
+      [
+        "PMF is required. Does it prevent every availability issue?",
+        "No; RF interference and other failure modes remain.",
+        "Yes; all radio disruption is impossible.",
+        "Yes; it replaces network segmentation.",
+        "PMF protects relevant management frames, not all availability conditions."
+      ]
+    ],
+    "pentest-wired-network": [
+      [
+        "A synthetic reader can reach the file server and authenticate. What proves write access?",
+        "An authorized test of effective resource rights and resulting state.",
+        "Reachability alone.",
+        "A group named administrators on the server.",
+        "Network path, authentication and resource authorization are distinct."
+      ],
+      [
+        "After a rights change, old and new sessions behave differently. What must be checked?",
+        "Session age, effective identity context and documented revocation policy.",
+        "Assume every directory control is bypassed.",
+        "Ignore the old session entirely.",
+        "Existing credentials can differ from newly issued ones."
+      ]
+    ],
+    "pentest-password-attacks": [
+      [
+        "Two equal synthetic passwords produce different salted verifiers. What explains this?",
+        "Different salts change the derived verifier.",
+        "One password is necessarily stronger.",
+        "The system is using plaintext storage.",
+        "Salting differentiates verifiers but does not make weak passwords strong."
+      ],
+      [
+        "A strong verifier and MFA are present, but recovery has not been tested. What remains unknown?",
+        "The assurance of the recovery path and overall account protection.",
+        "Whether MFA can exist.",
+        "Whether every login is malicious.",
+        "Recovery and authentication lifecycle controls require separate evidence."
+      ]
+    ],
+    "pentest-exploit-development": [
+      [
+        "An advisory matches a version string but the owner supplies a backport record. What next?",
+        "Verify the exact installed revision, patch and relevant reachable code.",
+        "Assume the flaw is present from the banner.",
+        "Assume every code path is fixed.",
+        "Applicability depends on actual build and preconditions."
+      ],
+      [
+        "A safe framing model rejects trailing data. What does that demonstrate?",
+        "The tested length contract, not arbitrary C memory safety.",
+        "Arbitrary code execution.",
+        "A complete exploitation chain.",
+        "The regression oracle establishes the modeled invariant only."
+      ]
+    ],
+    "pentest-reporting-evidence": [
+      [
+        "A captured artifact hash matches its trusted digest. What does this prove?",
+        "Byte integrity relative to that digest.",
+        "The artifact's author and complete provenance.",
+        "All statements in the artifact are correct.",
+        "Hashes alone cannot establish authorship, completeness or truth."
+      ],
+      [
+        "An endpoint clock is four minutes fast. It reports 10:16:10. What is the normalized estimate?",
+        "10:12:10",
+        "10:20:10",
+        "10:16:10",
+        "Subtract the documented positive clock offset; retain uncertainty."
+      ]
+    ],
+    "pentest-capstone": [
+      [
+        "E01 returns another tenant's record with independently verified ownership. Which impact is demonstrated?",
+        "Cross-tenant confidentiality loss in the tested case.",
+        "Unauthorized write access across all tenants.",
+        "Complete cloud compromise.",
+        "Limit the finding to the independently observed disclosure."
+      ],
+      [
+        "E11 returns a denial but its queue and final state were not checked. What is the retest status?",
+        "Integrity verification incomplete.",
+        "Fully fixed.",
+        "Confirmed arbitrary execution.",
+        "A denial response is insufficient without the state oracle."
+      ]
+    ]
+  },
+  "exams": {
+    "foundations-review": [
+      [
+        "shell-fundamentals",
+        "A Bash script uses an unquoted path and creates several unexpected operands. Which correction addresses the observed issue?",
+        "Quote the expanded path and use -- where supported.",
+        "Run as root.",
+        "Disable all shell error messages.",
+        "Quoting preserves the intended argument boundary."
+      ],
+      [
+        "navigation-file-ops",
+        "A symlink points to a missing target after a move. What does that show?",
+        "The stored target path no longer resolves.",
+        "All bytes of the target are necessarily destroyed.",
+        "The symlink has become a hard link.",
+        "A symlink stores a pathname; moving its target can leave it dangling."
+      ],
+      [
+        "users-groups-permissions",
+        "A file owner can write a file but cannot delete it from a shared directory. What should be checked?",
+        "Parent directory permissions and sticky-bit rules.",
+        "Only the file's write bit.",
+        "Only the filename extension.",
+        "Removal depends largely on the parent directory."
+      ],
+      [
+        "text-processing",
+        "A pipeline's final count succeeds but its source command fails. What would strengthen the evidence?",
+        "Check upstream status and preserve source errors.",
+        "Discard stderr.",
+        "Trust the final numeric count.",
+        "The final command can succeed despite an upstream failure."
+      ],
+      [
+        "processes-resources",
+        "free shows little unused memory but substantial available memory. What is supported?",
+        "Low free memory alone does not establish memory pressure.",
+        "RAM must be exhausted.",
+        "All swap must be active.",
+        "Available memory estimates capacity for new work; cache may be reclaimable."
+      ],
+      [
+        "foundations-capstone",
+        "Both restored files compare equal, but their required permission differs. What should the submission record?",
+        "Bytes pass; metadata recovery remains incomplete.",
+        "Full recovery pass.",
+        "Ignore metadata because the archive exists.",
+        "The required recovery oracle includes both content and specified mode."
+      ]
+    ],
+    "administration-review": [
+      [
+        "systemd",
+        "After editing a unit drop-in, systemctl cat shows the new text but the loaded configuration is old. What is the likely missing step?",
+        "Review and reload the manager's unit definitions, then verify effective state.",
+        "Delete the vendor unit.",
+        "Assume the application has already reloaded.",
+        "Disk and loaded manager state can differ."
+      ],
+      [
+        "networking",
+        "DNS resolves correctly but the request times out. What is the next reasoning step?",
+        "Compare route, listener, transport and bounded application evidence.",
+        "Change DNS blindly.",
+        "Assume TLS has already succeeded.",
+        "Name resolution is only one layer."
+      ],
+      [
+        "storage",
+        "A write fails with ENOSPC despite free blocks. What should be inspected next?",
+        "Inode availability and relevant filesystem accounting.",
+        "Immediately resize every partition.",
+        "Disable file permissions.",
+        "Inode exhaustion can prevent new files even with available blocks."
+      ],
+      [
+        "scheduled-automation",
+        "A job runs twice simultaneously and produces inconsistent output. Which design property is missing?",
+        "An appropriate overlap policy and atomic publication.",
+        "A more colorful log.",
+        "A longer arbitrary cron expression.",
+        "Concurrent execution and publication need explicit controls."
+      ],
+      [
+        "backup-recovery",
+        "An application requires a one-hour RPO and a tested two-hour RTO. Which evidence matters?",
+        "Actual recoverable timestamp and measured restoration time.",
+        "Only the configured backup frequency.",
+        "Only a successful checksum.",
+        "Recovery objectives need real recovery evidence."
+      ],
+      [
+        "administration-capstone",
+        "A maintenance change passes health checks but the rollback artifact is unreadable. What is the correct release decision?",
+        "Record failed recovery gate and resolve it before acceptance.",
+        "Accept because the service is currently healthy.",
+        "Delete the unusable backup and report success.",
+        "Health and recoverability are separate release criteria."
+      ]
+    ],
+    "specialization-review": [
+      [
+        "pentest-web",
+        "A denial status is returned while an independent audit records an unauthorized state change. Which matters most?",
+        "The demonstrated state change, notwithstanding the denial response.",
+        "The denial status proves enforcement.",
+        "The UI appearance decides the finding.",
+        "The independent state oracle establishes the actual effect."
+      ],
+      [
+        "pentest-cloud",
+        "A deployment grant exists, but the resulting workload identity is not observed. How should downstream access be classified?",
+        "Hypothetical; the identity and access prerequisites are missing.",
+        "Confirmed compromise.",
+        "Blocked for all possible paths.",
+        "A chain requires each necessary edge to be supported."
+      ],
+      [
+        "pentest-malware-reverse-engineering",
+        "A YARA hit appears for both a target fixture and a benign lookalike. What should be done?",
+        "Record the false positive and evaluate a revised rule against both classes.",
+        "Treat the lookalike as malicious automatically.",
+        "Claim perfect precision.",
+        "Detection quality depends on labeled positive and negative examples."
+      ],
+      [
+        "pentest-containers-kubernetes",
+        "A source manifest meets a checklist but runtime effective settings are unknown. What evidence is missing?",
+        "Admitted workload and relevant runtime observations.",
+        "Only a newer image tag.",
+        "Nothing; source proves enforcement.",
+        "Source configuration, admission and runtime are distinct."
+      ],
+      [
+        "pentest-reporting-evidence",
+        "A normalized endpoint event predates the proposed triggering service event. What is supported?",
+        "The proposed direction of causation is not established under those clock assumptions.",
+        "The service certainly triggered the endpoint.",
+        "The timestamps can be ignored.",
+        "Preserve timing uncertainty and investigate competing explanations."
+      ],
+      [
+        "pentest-capstone",
+        "A read-path repair passed own-object and cross-object tests, but export and write paths were untested. What is the correct result?",
+        "Tested read regression passes; export and write coverage remain open.",
+        "All authorization defects are fixed.",
+        "No fix has occurred anywhere.",
+        "Scope conclusions to the exact tested operation and oracle."
+      ]
+    ]
+  }
+}
