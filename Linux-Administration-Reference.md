@@ -7,10 +7,13 @@
 ## Course sections
 
 - [Conventions](./content/conventions.md)
+- [Linux System Model](./content/linux-system-model.md)
+- [Shell Fundamentals](./content/shell-fundamentals.md)
 - [Navigation & File Ops](./content/navigation-file-ops.md)
 - [Text Processing (logs + configs)](./content/text-processing.md)
 - [Users, Groups, and Permissions](./content/users-groups-permissions.md)
 - [Processes & Resources](./content/processes-resources.md)
+- [Foundations Capstone — Local Incident Triage](./content/foundations-capstone.md)
 - [systemd (Linux Admin II core)](./content/systemd.md)
 - [Networking (ops + troubleshooting)](./content/networking.md)
 - [Storage (disks, mounts)](./content/storage.md)

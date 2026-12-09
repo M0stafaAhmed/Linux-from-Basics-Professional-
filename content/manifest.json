@@ -6,6 +6,18 @@
     "parent": null
   },
   {
+    "id": "linux-system-model",
+    "title": "Linux System Model",
+    "group": "core",
+    "parent": null
+  },
+  {
+    "id": "shell-fundamentals",
+    "title": "Shell Fundamentals",
+    "group": "core",
+    "parent": null
+  },
+  {
     "id": "navigation-file-ops",
     "title": "Navigation & File Ops",
     "group": "core",
@@ -26,6 +38,12 @@
   {
     "id": "processes-resources",
     "title": "Processes & Resources",
+    "group": "core",
+    "parent": null
+  },
+  {
+    "id": "foundations-capstone",
+    "title": "Foundations Capstone — Local Incident Triage",
     "group": "core",
     "parent": null
   },
