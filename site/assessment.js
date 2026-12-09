@@ -4,7 +4,8 @@
  const KEY="linux-reference-assessments-v1";
  const valid=(v,total)=>v&&Number.isInteger(v.correct)&&v.total===total&&v.correct>=0&&v.correct<=total;
  let scores=Object.create(null),storageOK=true;
- try{const raw=JSON.parse(localStorage.getItem(KEY)||"{}");if(raw&&typeof raw==="object"&&!Array.isArray(raw))for(const [id,v] of Object.entries(raw))if(/^[a-z0-9-]+$/.test(id)&&valid(v,v.total)&&[2,6].includes(v.total))scores[id]=v}catch(_){storageOK=false}
+ function load(){const next=Object.create(null);try{const raw=JSON.parse(localStorage.getItem(KEY)||"{}");if(raw&&typeof raw==="object"&&!Array.isArray(raw))for(const [id,v] of Object.entries(raw))if(/^[a-z0-9-]+$/.test(id)&&v&&valid(v,v.total)&&[2,6].includes(v.total))next[id]=v;scores=next;storageOK=true}catch(_){storageOK=false}}
+ load();
  function persist(){try{localStorage.setItem(KEY,JSON.stringify(scores));storageOK=true}catch(_){storageOK=false}}
  function refresh(){
    const rows=Array.from(document.querySelectorAll("[data-score-for]"));let count=0;
@@ -29,6 +30,8 @@
    });
    form.querySelector("[data-retry]").addEventListener("click",()=>{form.reset();resetFeedback();result.textContent="Ready for another attempt. The latest recorded score is unchanged.";questions[0].querySelector("input").focus()});
  }
- const clear=document.querySelector("[data-clear-scores]");if(clear){clear.hidden=false;clear.addEventListener("click",()=>{if(!window.confirm("Clear all locally stored Linux Reference assessment scores?"))return;scores=Object.create(null);try{localStorage.removeItem(KEY);storageOK=true}catch(_){storageOK=false}refresh()})}
+ const clear=document.querySelector("[data-clear-scores]");if(clear){clear.hidden=false;clear.addEventListener("click",()=>{if(!window.confirm("Clear all locally stored Linux Reference assessment scores?"))return;scores=Object.create(null);try{localStorage.removeItem(KEY);storageOK=true}catch(_){storageOK=false}for(const result of document.querySelectorAll(".quiz-result"))if(result.textContent.includes("Latest score saved locally."))result.textContent=result.textContent.replace("Latest score saved locally.","Local score cleared.");refresh()})}
+ window.addEventListener("pageshow",e=>{if(e.persisted){load();refresh()}});
+ window.addEventListener("storage",e=>{if(e.key===KEY||e.key===null){load();refresh()}});
  refresh();
 })();
