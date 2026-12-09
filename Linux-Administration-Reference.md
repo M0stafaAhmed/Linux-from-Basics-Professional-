@@ -521,6 +521,16 @@ ssh -i ~/.ssh/id_ed25519 user@host
 sudo -l
 ```
 
+##### Interactive practice — Sudoers Rule Explorer
+
+After reviewing users, groups, file permissions and `sudo -l`, open the [Sudoers Rule Explorer](./tools/sudoers-rule-explorer.html) (download the HTML or serve this repository locally; GitHub's file viewer does not execute it).
+
+- **Learning objective:** Identify who may run which command, on which host, under which user/group identity, with which tags; recognize unsafe broad grants.
+- **Practice:** Inspect the five rule components, work through the examples, then attempt the interpretation exercise before revealing its feedback.
+- **Verify:** Consult `man sudoers` and `man visudo`; check syntax with `visudo -c` and validate allowed and denied operations in a disposable authorized lab. The explorer does not evaluate effective policy or execute commands. Syntax checks alone do not prove least privilege.
+
+See [Users, Groups, and Permissions](#users-groups-and-permissions) for prerequisites and [sudoers(5)](https://man7.org/linux/man-pages/man5/sudoers.5.html) for authoritative semantics.
+
 #### Firewall
 
 **ufw** — *Simple firewall management.*

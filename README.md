@@ -6,6 +6,10 @@ A practical Linux command reference written from a Linux Administrator I → Lin
 
 [Open the Linux Administration Reference](./Linux-Administration-Reference.md)
 
+## Interactive learning tool
+
+[Sudoers Rule Explorer](./tools/sudoers-rule-explorer.html) accompanies [Security & Access → sudo](./Linux-Administration-Reference.md#sudo). Open the downloaded HTML locally or serve the repository with a static HTTP server; the GitHub file viewer does not execute the interactive page. It is a learning aid, not a policy validator.
+
 ## Coverage
 
 The reference covers:
@@ -39,7 +43,7 @@ Some examples perform network reconnaissance, access-control changes, file opera
 
 ## Project format
 
-This repository is intentionally document-first. The primary deliverable is a Markdown reference; there is no application build or runtime dependency.
+This repository is intentionally document-first. The primary deliverable is a Markdown reference; the companion browser tool is self-contained and requires no package installation or application backend.
 
 ## License and permissions
 

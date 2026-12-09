@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sudoers Rule Explorer | Linux Administration Reference</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: rgba(255,255,255,0.06);
+    --border: rgba(255,255,255,0.12);
+    --text: #e5e7eb;
+    --muted: #94a3b8;
+    --accent: #3b82f6;
+    --radius: 14px;
+  }
+
+  body {
+    margin: 0;
+    font-family: Inter, system-ui, sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: var(--text);
+  }
+
+  .wrap {
+    max-width: 900px;
+    margin: auto;
+    padding: 2rem 1rem;
+  }
+
+  /* Top Rule Bar */
+  .rule-bar {
+    display: flex;
+    border-radius: var(--radius);
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    background: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+
+  .field {
+    flex: 1;
+    padding: 16px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all .25s ease;
+    position: relative;
+  }
+
+  .field:hover {
+    background: rgba(255,255,255,0.05);
+  }
+
+  .field.active {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+  }
+
+  .field.active .label,
+  .field.active .val {
+    color: white;
+  }
+
+  .label {
+    font-size: 11px;
+    letter-spacing: .08em;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .val {
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  /* Detail Card */
+  .detail {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    background: var(--card);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+    animation: fadeIn .3s ease;
+  }
+
+  .detail h3 {
+    margin: 0 0 10px;
+    font-size: 16px;
+  }
+
+  .detail p {
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+
+  .detail code {
+    background: rgba(0,0,0,0.4);
+    padding: 3px 6px;
+    border-radius: 6px;
+    font-size: 13px;
+  }
+
+  /* Examples */
+  h2 {
+    margin-top: 2rem;
+    font-size: 16px;
+    color: var(--muted);
+  }
+
+  .examples {
+    display: grid;
+    gap: 12px;
+    margin-top: 1rem;
+  }
+
+  .ex {
+    padding: 14px;
+    border-radius: var(--radius);
+    background: var(--card);
+    border: 1px solid var(--border);
+    transition: all .25s ease;
+    cursor: pointer;
+  }
+
+  .ex:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+  }
+
+  .ex-rule {
+    font-family: monospace;
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+
+  .ex-desc {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* Colored Tokens */
+  .ex-who { color: #38bdf8; }
+  .ex-where { color: #86efac; }
+  .ex-as { color: #fbbf24; }
+  .ex-what { color: #c084fc; }
+
+  /* Legend */
+  .legend {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+
+  .leg {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .leg span {
+    font-weight: 600;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .intro { line-height:1.6; margin-bottom:1.5rem; }
+  .intro a, .sources a { color:#93c5fd; }
+  .field, .ex { font:inherit; color:inherit; border:0; background:transparent; }
+  .field:focus-visible, .ex:focus-visible, summary:focus-visible { outline:3px solid #93c5fd; outline-offset:3px; }
+  .ex { border:1px solid var(--border); background:var(--card); text-align:left; width:100%; }
+  .ex-rule { display:block; overflow-wrap:anywhere; }
+  .ex-desc { display:block; }
+  .feedback, .exercise { margin-top:1rem; padding:1rem; border:1px solid var(--border); border-radius:var(--radius); line-height:1.6; }
+  .sources { line-height:1.6; color:var(--muted); }
+  @media(max-width:600px){.rule-bar{flex-wrap:wrap}.field{flex:1 1 29%;}.wrap{padding:1rem}.detail{padding:1rem}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="intro">
+    <a href="https://github.com/M0stafaAhmed/Linux-from-Basics-Professional-/blob/main/Linux-Administration-Reference.md#sudo">Linux Administration Reference → Security &amp; Access → sudo</a>
+    <h1>Sudoers Rule Explorer</h1>
+    <p>Prerequisites: users, groups, permissions and <code>sudo -l</code>. Learn to identify the subject, host, run-as identity, command and tags in a rule, then distinguish a narrow grant from a dangerous broad grant.</p>
+    <p><strong>Learning reference, not a policy validator.</strong> Examples are illustrative; evaluate actual command behavior, other matching rules and the installed sudo version. Use <code>visudo -c</code> to check syntax and authorized positive/negative tests in a disposable lab to assess policy. No commands run in this page.</p>
+  </header>
+  <div class="rule-bar" id="rule-bar">
+    <button type="button" class="field active" data-field="0" aria-pressed="true">
+      <div class="label">WHO</div>
+      <div class="val">user / %group</div>
+    </button>
+    <button type="button" class="field" data-field="1" aria-pressed="false">
+      <div class="label">WHERE</div>
+      <div class="val">hostname</div>
+    </button>
+    <button type="button" class="field" data-field="2" aria-pressed="false">
+      <div class="label">RUN AS USER</div>
+      <div class="val">(user)</div>
+    </button>
+    <button type="button" class="field" data-field="3" aria-pressed="false">
+      <div class="label">RUN AS GROUP</div>
+      <div class="val">(:group)</div>
+    </button>
+    <button type="button" class="field" data-field="4" aria-pressed="false">
+      <div class="label">WHAT</div>
+      <div class="val">commands</div>
+    </button>
+  </div>
+
+  <div class="detail" id="detail" aria-live="polite"></div>
+
+  <h2>Examples — click any rule to explore it</h2>
+  <div class="legend">
+    <div class="leg"><span class="ex-who">WHO</span></div>
+    <div class="leg"><span class="ex-where">WHERE</span></div>
+    <div class="leg"><span class="ex-as">RUN AS</span></div>
+    <div class="leg"><span class="ex-what">WHAT</span></div>
+  </div>
+  <div class="examples" id="examples"></div>
+  <div class="feedback" id="feedback" aria-live="polite">Select a worked example to examine its fields and limitations.</div>
+  <section class="exercise"><h2>Practice: interpret before checking</h2><p>For <code>operator webserver01=(root) /bin/systemctl reload nginx</code>, identify the user, host, target identity, permitted command, and whether the rule grants passwordless execution.</p><details><summary>Check your interpretation</summary><p>Subject: operator; host: webserver01; run-as: root; command and arguments: /bin/systemctl reload nginx. No NOPASSWD tag appears in this rule; authentication depends on the effective policy. Other matching rules may affect the outcome. Test the actual policy in a lab.</p></details></section>
+  <footer class="sources"><h2>References</h2><p><a href="https://man7.org/linux/man-pages/man5/sudoers.5.html">sudoers(5)</a> · <a href="https://docs.docker.com/engine/install/linux-postinstall/">Docker Engine permissions</a> · <code>man sudoers</code> · <code>man visudo</code></p></footer>
+</main>
+
+<script>
+  const fields = [
+    {
+      name: "WHO — who is allowed",
+      desc: "Specifies which user or group the rule applies to. Plain names = users. A <code>%</code> prefix = a Unix group. <code>ALL</code> = every user on the system.",
+      values: [
+        ["alice", "Single user named alice"],
+        ["%sudo", "All members of the sudo group"],
+        ["%wheel", "All members of the wheel group (common on RHEL/Fedora)"],
+        ["ALL", "Every user — rarely used alone, typically paired with restrictions elsewhere"],
+        ["#1001", "User with UID 1001 (numeric UID syntax)"],
+      ]
+    },
+    {
+      name: "WHERE — which host(s)",
+      desc: "Controls which machine(s) the rule is active on. Most useful when a single sudoers file is distributed across a fleet via tools like Puppet or Ansible.",
+      values: [
+        ["ALL", "Any matching host; broader than a named host and not a least-privilege default"],
+        ["webserver01", "Only the machine whose hostname is webserver01"],
+        ["192.168.1.50", "Only the machine with that IP address"],
+        ["PRODUCTION", "A Host_Alias group you define at the top of sudoers (e.g. Host_Alias PRODUCTION = web1, db1)"],
+      ]
+    },
+    {
+      name: "RUN AS USER — impersonate which user",
+      desc: "The user identity the command runs under. Invoked with <code>sudo -u username cmd</code>. <code>ALL</code> means any user. Without a run-as specification, the configured runas_default applies (root by default).",
+      values: [
+        ["ALL", "Can impersonate any user"],
+        ["root", "Explicitly allows root as the run-as user"],
+        ["www-data", "Can only run as the web server user"],
+        ["postgres", "Can only run as the database user — useful for DBAs"],
+        ["!root", "A negated member is not a grant by itself; avoid relying on exclusions for privilege boundaries"],
+      ]
+    },
+    {
+      name: "RUN AS GROUP — use which group",
+      desc: "Controls the group identity. Invoked with <code>sudo -g groupname cmd</code>. An explicit group list follows the colon in <code>(user:group)</code>; target-user group membership can also permit group selection.",
+      values: [
+        ["ALL", "Can use any group"],
+        [":docker", "Group selection may grant Docker socket access, which can confer root-equivalent privileges"],
+        [":www-data", "Can run with web server group — useful for file permission tasks"],
+        ["(omitted)", "Without an explicit group list, eligible groups depend on the selected target user and policy"],
+      ]
+    },
+    {
+      name: "WHAT — which commands",
+      desc: "A comma-separated list of absolute paths to commands the user may run. Supports wildcards, negation with <code>!</code>, and the special tags <code>NOPASSWD:</code> and <code>NOEXEC:</code>.",
+      values: [
+        ["ALL", "Every command under the permitted run-as identity; root grants are especially powerful"],
+        ["/bin/systemctl", "Only the systemctl binary, no arguments restricted"],
+        ["/bin/systemctl restart nginx", "Only this exact command with this exact argument"],
+        ["/usr/bin/apt-get install *", "Wildcard argument match; package installation as root is highly privileged and is not a safe narrow grant"],
+        ["NOPASSWD: /sbin/reboot", "Can reboot without entering a password"],
+        ["!/bin/bash, !/bin/sh", "Negated command entries do not grant other commands or create a reliable shell-exclusion boundary"],
+        ["NOEXEC: /usr/bin/less", "May restrict launching child programs where supported; not a sandbox"],
+      ]
+    }
+  ];
+
+  const examples = [
+    {
+      who: "deploy", where: "ALL", as: "(www-data:www-data)", what: "NOPASSWD: /usr/bin/rsync",
+      desc: "CI/CD deploy user can rsync files as www-data, no password prompt — common in automated pipelines."
+    },
+    {
+      who: "%dba", where: "dbserver", as: "(postgres:postgres)", what: "/usr/bin/psql, /usr/bin/pg_dump",
+      desc: "All DBA group members can run psql and pg_dump as the postgres user, but only on the database server."
+    },
+    {
+      who: "alice", where: "ALL", as: "(ALL)", what: "NOPASSWD: /bin/systemctl restart nginx, /bin/systemctl reload nginx",
+      desc: "Alice can restart or reload nginx without a password — useful for on-call engineers."
+    },
+    {
+      who: "%developers", where: "ALL", as: "(root)", what: "/usr/bin/apt-get install *, !/usr/bin/apt-get remove *",
+      desc: "Illustrates a wildcard grant and a negated command entry. Root package installation is powerful; this is not a safe developer policy or proof that removal is impossible."
+    },
+    {
+      who: "monitoring", where: "ALL", as: "(root)", what: "NOPASSWD: NOEXEC: /usr/bin/find, /usr/bin/grep",
+      desc: "Illustrates inherited tags; privileged file searches can disclose sensitive data and NOEXEC is platform-dependent, not a complete containment boundary."
+    },
+    {
+      who: "%sysadmin", where: "PRODUCTION", as: "(ALL:ALL)", what: "ALL",
+      desc: "Sysadmins have full sudo on production servers only — the WHERE field restricts the blast radius."
+    },
+    {
+      who: "bob", where: "ALL", as: "(root)", what: "!/bin/bash, !/bin/sh, !/bin/dash, !/usr/bin/python3, ALL",
+      desc: "Unsafe counterexample: the trailing ALL can override earlier exclusions; broad command grants cannot be made safe by blacklisting shells. Prefer an allowlist."
+    },
+    {
+      who: "#1001", where: "192.168.1.10", as: "(root)", what: "/sbin/reboot",
+      desc: "Matches UID 1001 and the host address; the host field does not establish the origin of a remote session or physical-console access."
+    },
+  ];
+
+  let active = 0;
+
+  function select(i) {
+    active = i;
+    document.querySelectorAll('.field').forEach((f, idx) => { f.classList.toggle('active', idx === i); f.setAttribute('aria-pressed', String(idx === i)); });
+    const f = fields[i];
+    const detail = document.getElementById('detail');
+    detail.innerHTML = `<h3>${f.name}</h3><p>${f.desc}</p>` +
+      f.values.map(([v, d]) => `<div style="display:flex;align-items:baseline;gap:10px;margin:4px 0"><code>${v}</code><span style="font-size:13px;color:var(--muted)">${d}</span></div>`).join('');
+  }
+
+  function renderExamples() {
+    const root = document.getElementById('examples');
+    const feedback = document.getElementById('feedback');
+    examples.forEach((e) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'ex';
+      const rule = document.createElement('span');
+      rule.className = 'ex-rule';
+      [['ex-who',e.who],['ex-where',' '+e.where+'='],['ex-as',e.as],['ex-what',' '+e.what]].forEach(([cls,value]) => {
+        const token = document.createElement('span'); token.className=cls; token.textContent=value; rule.append(token);
+      });
+      const desc = document.createElement('span'); desc.className='ex-desc'; desc.textContent=e.desc;
+      button.append(rule,desc);
+      button.addEventListener('click', () => {
+        feedback.textContent = 'Who: '+e.who+' | Host: '+e.where+' | Run as: '+e.as+' | Commands/tags: '+e.what+' — '+e.desc+' Evaluate other matching rules and actual command behavior.';
+      });
+      root.append(button);
+    });
+  }
+  document.querySelectorAll('.field').forEach((button) => button.addEventListener('click', () => select(Number(button.dataset.field))));
+
+  select(0);
+  renderExamples();
+</script>
+</body>
+</html>
