@@ -32,3 +32,7 @@ Six existing administration modules expanded; four additional operational module
 ## Phase 5 security specialization
 
 All existing specialist routes retained; unique subject descriptions, prerequisites, technical models, lab fixtures, evidence and remediation. The new evidence capstone applies confirmed/hypothetical/blocked reasoning. Original tool-only examples remain in Git history; examples that require intrusive live activity are replaced with bounded local demonstrations or owner-approved review workflows. Core curriculum, shared visual assets and Sudoers tool unchanged. Platform-specific acceptance remains separate from local exercises.
+
+## Phase 6 assessment interface
+
+Native fieldsets/radio labels, explicit check/retry buttons, textual feedback and live score announcements; answer disclosures remain accessible without JavaScript. The shared theme and responsive layout are retained. The latest complete score per quiz is optional browser-local storage; reset does not erase it, the assessment center can clear its own key. No account or server grading. The assessment center is an additional route, not a curriculum module. Scores do not mark practical lab completion or certification.

@@ -63,3 +63,7 @@ Obtain prior, express, written permission from the copyright holder before any s
 
 **Reference boundary:** The previous CC BY 4.0 notice cannot be retroactively withdrawn for copies and versions already distributed under that license. See the `PREVIOUS LICENSES` section of [LICENSE](./LICENSE).
 
+
+## Assessment center (Phase 6)
+
+[Open the live assessment center](https://linux-administration-reference.vercel.app/sections/assessments.html). Every lesson includes two scenario-based checks; three cumulative reviews add six items each. The bank is maintained in `content/assessments.json`, validated during build. Latest scores are local browser data, not certification. Practical capstones retain their existing independent rubrics. With JavaScript disabled, answers remain readable in native disclosure controls.

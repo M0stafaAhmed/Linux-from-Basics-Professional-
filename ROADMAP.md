@@ -18,3 +18,5 @@ Phase 5 depth extension: all 16 existing specialist lessons retain their previou
 Phase 5.2 practical workshop increment: runnable local web authorization chain, concrete request inputs, compiled specimen analysis, disassembly/stripping exercises, scoped service discovery and artifact-backed capstone. Actual exploitation practice beyond the fixture is assigned through dedicated training platforms. No Phase 6 changes.
 
 The practical workshops include a versioned source directory and repeatable verification runner, a local SQL expression/parameter comparison, and a harmless browser script marker versus escaped output. The browser fixture is not a production website test.
+
+Phase 6 implementation: lesson-aligned knowledge checks, cumulative reviews, local score record, practical-capstone links and build-time assessment validation. Release acceptance remains distinct from implementation; browser, accessibility, performance and practical platform gaps must be recorded in release evidence rather than assumed passed.
