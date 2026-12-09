@@ -1,0 +1,3 @@
+# Phase 5.2 practical workshops
+
+Run `bash labs/phase-5.2/verify.sh` from the repository root as an unprivileged user. Requires Python 3, curl, jq, GCC, file and GNU binutils/coreutils. The runner makes a fresh temporary directory, binds only loopback, stops its servers and retains local evidence. No real credentials, unknown executables or external target are used. The identity header is a simulation, not production authentication. The HTML files contain a harmless local marker; browser observation is separate from the shell runner. Nmap, GDB, strace, YARA and GUI reverse-engineering steps are learner assignments, not runtime checks in the runner.

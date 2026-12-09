@@ -16,3 +16,5 @@ Phases 1–4 are implemented. Phase 5 expands the 16 existing specialist lessons
 Phase 5 depth extension: all 16 existing specialist lessons retain their previous text and code blocks and gain advanced technical sections, control matrices or comparative labs, and independent transfer exercises. The specialization overview adds an advanced study sequence; the capstone adds six synthetic evidence records and a separate rubric. Phase 6 remains planned.
 
 Phase 5.2 practical workshop increment: runnable local web authorization chain, concrete request inputs, compiled specimen analysis, disassembly/stripping exercises, scoped service discovery and artifact-backed capstone. Actual exploitation practice beyond the fixture is assigned through dedicated training platforms. No Phase 6 changes.
+
+The practical workshops include a versioned source directory and repeatable verification runner, a local SQL expression/parameter comparison, and a harmless browser script marker versus escaped output. The browser fixture is not a production website test.
