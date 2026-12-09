@@ -41,6 +41,10 @@ Treat examples as templates. Check command syntax, options, and system-specific 
 
 Some examples perform network reconnaissance, access-control changes, file operations, or security testing. Confirm authorization and operational scope before running them. Never copy sample credentials or target values into a production environment without review.
 
+## Website deployment
+
+The website is generated directly from `Linux-Administration-Reference.md` using `node build.mjs` (Node.js, no third-party dependencies). Serve `dist/` with a static HTTP server after building. The build also publishes the integrated Sudoers Rule Explorer. Deploy only `dist/` using the included Vercel configuration.
+
 ## Project format
 
 This repository is intentionally document-first. The primary deliverable is a Markdown reference; the companion browser tool is self-contained and requires no package installation or application backend.
