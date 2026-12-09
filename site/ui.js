@@ -6,7 +6,17 @@
  const currentTheme=()=>root.dataset.theme||(window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");
  const setTheme=value=>{root.dataset.theme=value;if(themeButton){themeButton.textContent=value==="light"?"Dark mode":"Light mode";themeButton.setAttribute("aria-label","Switch to "+(value==="light"?"dark":"light")+" mode")}};
  const saved=readTheme();if(saved==="light"||saved==="dark")setTheme(saved);
- if(themeButton){setTheme(currentTheme());themeButton.hidden=false;themeButton.addEventListener("click",()=>{const next=currentTheme()==="light"?"dark":"light";setTheme(next);try{localStorage.setItem("linux-reference-theme",next)}catch(_){}})}
+ if(themeButton){setTheme(currentTheme());themeButton.hidden=false;themeButton.addEventListener("click",async()=>{
+   if(themeButton.disabled)return;
+   const next=currentTheme()==="light"?"dark":"light";
+   const apply=()=>{setTheme(next);try{localStorage.setItem("linux-reference-theme",next)}catch(_){}};
+   const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+   if(reduced||typeof document.startViewTransition!=="function"){apply();return}
+   themeButton.disabled=true;root.classList.add("theme-switching");
+   try{const transition=document.startViewTransition(apply);await transition.finished}
+   catch(_){if(currentTheme()!==next)apply()}
+   finally{root.classList.remove("theme-switching");themeButton.disabled=false}
+ })}
  const status=document.getElementById("ui-status");
  const announce=message=>{if(status)status.textContent=message};
  document.querySelectorAll(".copy-code").forEach(button=>{

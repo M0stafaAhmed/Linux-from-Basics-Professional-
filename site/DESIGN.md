@@ -10,3 +10,10 @@ Purpose: make a reference library navigable and readable without changing lesson
 - Acceptance: 28 module sources/manifest unchanged; all 30 HTML pages, single H1 per page, all links and old anchors, 114 source examples preserved. Verify actual production build; visually inspect desktop/mobile and keyboard/copy behavior before owner acceptance.
 
 Phase 2 does not revise factual material, add a progress tracker, execute commands, or certify WCAG compliance. Phase 3 remains a separate content expansion.
+
+
+## Phase 2 refinement — shared family, independent identity
+
+Reference-only inspection of 0xFieldbook at e51f090f71d96724fa36302beb21635e22787bb3: neutral layered surfaces, warm paper light mode, restrained accent use, meaningful section colors, comfortable prose measure and short theme transitions. The Linux adaptation is original: charcoal/parchment, amber with muted cyan/green/lilac topic accents, an original conceptual system-learning map instead of a machine dossier dashboard, and finite animated dependency routes. No Fieldbook CSS, components, SVG, scripts or logos are imported. The map conveys suggested learning order, not observed progress; links are native. Theme motion is an optional short crossfade using browser support, not a requirement; reduced motion and unsupported browsers use an immediate switch. No ongoing background animation, no external assets or new dependencies. Command surfaces follow the selected theme.
+
+Methods: ART-DESIGN-01 (hierarchy, restrained palette, compare alternatives), EDU-INSTR-01 (prerequisite relationships rather than decorative progress), SW-TEST-01 (route integrity, contrast, source preservation). Actual browser visual acceptance remains separate from source/build/HTTP checks.
