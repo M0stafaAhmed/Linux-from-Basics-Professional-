@@ -187,7 +187,7 @@
 <body>
 <main class="wrap">
   <header class="intro">
-    <nav aria-label="Course navigation"><a class="course-return" href="../index.html#sudo"><span aria-hidden="true">←</span> Back to course</a></nav>
+    <nav aria-label="Course navigation"><a class="course-return" href="../sections/security-access.html#sudo"><span aria-hidden="true">←</span> Back to course</a></nav>
     <p>Linux Administration Reference → Security &amp; Access → sudo</p>
     <h1>Sudoers Rule Explorer</h1>
     <p>Prerequisites: users, groups, permissions and <code>sudo -l</code>. Learn to identify the subject, host, run-as identity, command and tags in a rule, then distinguish a narrow grant from a dangerous broad grant.</p>
@@ -229,7 +229,7 @@
   <div class="feedback" id="feedback" aria-live="polite">Select a worked example to examine its fields and limitations.</div>
   <section class="exercise"><h2>Practice: interpret before checking</h2><p>For <code>operator webserver01=(root) /bin/systemctl reload nginx</code>, identify the user, host, target identity, permitted command, and whether the rule grants passwordless execution.</p><details><summary>Check your interpretation</summary><p>Subject: operator; host: webserver01; run-as: root; command and arguments: /bin/systemctl reload nginx. No NOPASSWD tag appears in this rule; authentication depends on the effective policy. Other matching rules may affect the outcome. Test the actual policy in a lab.</p></details></section>
   <footer class="sources"><h2>References</h2><p><a href="https://man7.org/linux/man-pages/man5/sudoers.5.html">sudoers(5)</a> · <a href="https://docs.docker.com/engine/install/linux-postinstall/">Docker Engine permissions</a> · <code>man sudoers</code> · <code>man visudo</code></p></footer>
-  <nav class="return-footer" aria-label="Return to course"><a class="course-return" href="../index.html#sudo"><span aria-hidden="true">←</span> Return to course</a></nav>
+  <nav class="return-footer" aria-label="Return to course"><a class="course-return" href="../sections/security-access.html#sudo"><span aria-hidden="true">←</span> Return to course</a></nav>
 </main>
 
 <script>

@@ -4,11 +4,11 @@ A practical Linux command reference written from a Linux Administrator I → Lin
 
 ## Main reference
 
-[Open the Linux Administration Reference](./Linux-Administration-Reference.md)
+[Open the course index](./Linux-Administration-Reference.md) · [Live website](https://linux-administration-reference.vercel.app/) · [Development roadmap](./ROADMAP.md)
 
 ## Interactive learning tool
 
-[Sudoers Rule Explorer](./tools/sudoers-rule-explorer.html) accompanies [Security & Access → sudo](./Linux-Administration-Reference.md#sudo). Open the downloaded HTML locally or serve the repository with a static HTTP server; the GitHub file viewer does not execute the interactive page. It is a learning aid, not a policy validator.
+[Sudoers Rule Explorer](./tools/sudoers-rule-explorer.html) accompanies [Security & Access → sudo](./content/security-access.md#sudo). Open the downloaded HTML locally or serve the repository with a static HTTP server; the GitHub file viewer does not execute the interactive page. It is a learning aid, not a policy validator.
 
 ## Coverage
 
@@ -43,11 +43,11 @@ Some examples perform network reconnaissance, access-control changes, file opera
 
 ## Website deployment
 
-The website is generated directly from `Linux-Administration-Reference.md` using `node build.mjs` (Node.js, no third-party dependencies). Serve `dist/` with a static HTTP server after building. The build also publishes the integrated Sudoers Rule Explorer. Deploy only `dist/` using the included Vercel configuration.
+The website is generated from the course index and independent Markdown files in `content/`, ordered by `content/manifest.json`, using `node build.mjs` (Node.js, no third-party dependencies). Shared styling is in `site/styles.css`. Each module generates an independent `dist/sections/<id>.html` page. Serve `dist/` with a static HTTP server after building. The build also publishes the integrated Sudoers Rule Explorer. Deploy only `dist/` using the included Vercel configuration.
 
 ## Project format
 
-This repository is intentionally document-first. The primary deliverable is a Markdown reference; the companion browser tool is self-contained and requires no package installation or application backend.
+This repository is intentionally document-first. The primary deliverable is a modular Markdown reference; the companion browser tool is self-contained and requires no package installation or application backend.
 
 ## License and permissions
 

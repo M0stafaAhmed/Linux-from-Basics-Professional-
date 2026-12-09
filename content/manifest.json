@@ -1,0 +1,170 @@
+[
+  {
+    "id": "conventions",
+    "title": "Conventions",
+    "group": "core",
+    "parent": null
+  },
+  {
+    "id": "navigation-file-ops",
+    "title": "Navigation & File Ops",
+    "group": "core",
+    "parent": null
+  },
+  {
+    "id": "text-processing",
+    "title": "Text Processing (logs + configs)",
+    "group": "core",
+    "parent": null
+  },
+  {
+    "id": "users-groups-permissions",
+    "title": "Users, Groups, and Permissions",
+    "group": "core",
+    "parent": null
+  },
+  {
+    "id": "processes-resources",
+    "title": "Processes & Resources",
+    "group": "core",
+    "parent": null
+  },
+  {
+    "id": "systemd",
+    "title": "systemd (Linux Admin II core)",
+    "group": "core",
+    "parent": null
+  },
+  {
+    "id": "networking",
+    "title": "Networking (ops + troubleshooting)",
+    "group": "core",
+    "parent": null
+  },
+  {
+    "id": "storage",
+    "title": "Storage (disks, mounts)",
+    "group": "core",
+    "parent": null
+  },
+  {
+    "id": "packages",
+    "title": "Packages (Debian/Ubuntu)",
+    "group": "core",
+    "parent": null
+  },
+  {
+    "id": "security-access",
+    "title": "Security & Access",
+    "group": "core",
+    "parent": null
+  },
+  {
+    "id": "troubleshooting",
+    "title": "Troubleshooting playbook (fast)",
+    "group": "core",
+    "parent": null
+  },
+  {
+    "id": "pentest-specialization",
+    "title": "Pentest specialization (offensive tracks)",
+    "group": "specialization",
+    "parent": null
+  },
+  {
+    "id": "pentest-ios",
+    "title": "iOS (mobile)",
+    "group": "specialization",
+    "parent": "pentest-specialization"
+  },
+  {
+    "id": "pentest-desktop-applications",
+    "title": "Application (thick client / desktop)",
+    "group": "specialization",
+    "parent": "pentest-specialization"
+  },
+  {
+    "id": "pentest-reverse-engineering",
+    "title": "Reverse engineering (binaries)",
+    "group": "specialization",
+    "parent": "pentest-specialization"
+  },
+  {
+    "id": "pentest-malware-development",
+    "title": "Malware development (red-team tooling)",
+    "group": "specialization",
+    "parent": "pentest-specialization"
+  },
+  {
+    "id": "pentest-malware-reverse-engineering",
+    "title": "Malware reverse engineering",
+    "group": "specialization",
+    "parent": "pentest-specialization"
+  },
+  {
+    "id": "pentest-cloud",
+    "title": "Cloud (AWS/Azure/GCP)",
+    "group": "specialization",
+    "parent": "pentest-specialization"
+  },
+  {
+    "id": "pentest-containers-kubernetes",
+    "title": "Containers & Kubernetes",
+    "group": "specialization",
+    "parent": "pentest-specialization"
+  },
+  {
+    "id": "pentest-iot-embedded",
+    "title": "IoT / embedded",
+    "group": "specialization",
+    "parent": "pentest-specialization"
+  },
+  {
+    "id": "pentest-recon-enumeration",
+    "title": "Common across tracks (recon + enumeration)",
+    "group": "specialization",
+    "parent": "pentest-specialization"
+  },
+  {
+    "id": "pentest-web",
+    "title": "Web (web apps + APIs)",
+    "group": "specialization",
+    "parent": "pentest-specialization"
+  },
+  {
+    "id": "pentest-android",
+    "title": "Android (mobile app pentesting)",
+    "group": "specialization",
+    "parent": "pentest-specialization"
+  },
+  {
+    "id": "pentest-wireless",
+    "title": "Wireless (Wi‑Fi)",
+    "group": "specialization",
+    "parent": "pentest-specialization"
+  },
+  {
+    "id": "pentest-wired-network",
+    "title": "Wired network (internal + AD-style environments)",
+    "group": "specialization",
+    "parent": "pentest-specialization"
+  },
+  {
+    "id": "pentest-password-attacks",
+    "title": "Password attacks",
+    "group": "specialization",
+    "parent": "pentest-specialization"
+  },
+  {
+    "id": "pentest-exploit-development",
+    "title": "Exploit development / tooling",
+    "group": "specialization",
+    "parent": "pentest-specialization"
+  },
+  {
+    "id": "pentest-reporting-evidence",
+    "title": "Reporting / evidence",
+    "group": "specialization",
+    "parent": "pentest-specialization"
+  }
+]
