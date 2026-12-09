@@ -44,3 +44,4 @@
 - [Password attacks](./content/pentest-password-attacks.md)
 - [Exploit development / tooling](./content/pentest-exploit-development.md)
 - [Reporting / evidence](./content/pentest-reporting-evidence.md)
+- [Security Assessment Capstone — Evidence & Trust Boundaries](./content/pentest-capstone.md)

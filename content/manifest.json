@@ -208,5 +208,11 @@
     "title": "Reporting / evidence",
     "group": "specialization",
     "parent": "pentest-specialization"
+  },
+  {
+    "id": "pentest-capstone",
+    "title": "Security Assessment Capstone — Evidence & Trust Boundaries",
+    "group": "specialization",
+    "parent": "pentest-specialization"
   }
 ]

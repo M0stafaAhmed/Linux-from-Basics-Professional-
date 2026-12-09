@@ -27,3 +27,8 @@ The foundation area now includes system model, Bash fundamentals and a cumulativ
 ## Phase 4 professional administration
 
 Six existing administration modules expanded; four additional operational modules. The shared interface and foundation content remain unchanged. Lessons emphasize evidence-first diagnosis, explicit authorized scope, version-dependent behavior, controlled change, positive/negative checks and recovery. Manager-dependent and privileged VM exercises are distinguished from unprivileged portable labs. The capstone rubric is instructional, not certification.
+
+
+## Phase 5 security specialization
+
+All existing specialist routes retained; unique subject descriptions, prerequisites, technical models, lab fixtures, evidence and remediation. The new evidence capstone applies confirmed/hypothetical/blocked reasoning. Original tool-only examples remain in Git history; examples that require intrusive live activity are replaced with bounded local demonstrations or owner-approved review workflows. Core curriculum, shared visual assets and Sudoers tool unchanged. Platform-specific acceptance remains separate from local exercises.

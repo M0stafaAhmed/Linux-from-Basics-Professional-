@@ -12,7 +12,7 @@ A practical Linux command reference written from a Linux Administrator I → Lin
 
 ## Foundations learning path
 
-Eight modules now cover lab conventions, Linux system model, Bash fundamentals, navigation/file operations, text processing, users/groups/permissions, processes/resources and a cumulative incident-triage capstone. Begin at the [course index](./Linux-Administration-Reference.md), use a disposable Linux VM with a non-root account, and attempt independent tasks before consulting answer keys. Professional administration now includes ten modules covering service lifecycle, scheduling, networking, storage, packages, access, logging, recovery, troubleshooting and a cumulative capstone. Security specializations remain the separate Phase 5 reference track.
+Eight modules now cover lab conventions, Linux system model, Bash fundamentals, navigation/file operations, text processing, users/groups/permissions, processes/resources and a cumulative incident-triage capstone. Begin at the [course index](./Linux-Administration-Reference.md), use a disposable Linux VM with a non-root account, and attempt independent tasks before consulting answer keys. Professional administration now includes ten modules covering service lifecycle, scheduling, networking, storage, packages, access, logging, recovery, troubleshooting and a cumulative capstone. The separate security specialization track now contains 16 expanded specialist lessons, a shared assessment overview and a cumulative evidence capstone. Practice is scoped to synthetic fixtures and approved isolated environments; real platform-specific verification is not implied.
 
 ## Coverage
 
