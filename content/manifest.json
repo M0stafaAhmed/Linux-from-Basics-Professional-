@@ -54,6 +54,12 @@
     "parent": null
   },
   {
+    "id": "scheduled-automation",
+    "title": "Scheduled Tasks & Reliable Automation",
+    "group": "core",
+    "parent": null
+  },
+  {
     "id": "networking",
     "title": "Networking (ops + troubleshooting)",
     "group": "core",
@@ -78,8 +84,26 @@
     "parent": null
   },
   {
+    "id": "logging-observability",
+    "title": "Logging & Operational Evidence",
+    "group": "core",
+    "parent": null
+  },
+  {
+    "id": "backup-recovery",
+    "title": "Backup, Recovery & Maintenance",
+    "group": "core",
+    "parent": null
+  },
+  {
     "id": "troubleshooting",
     "title": "Troubleshooting playbook (fast)",
+    "group": "core",
+    "parent": null
+  },
+  {
+    "id": "administration-capstone",
+    "title": "Professional Administration Capstone",
     "group": "core",
     "parent": null
   },

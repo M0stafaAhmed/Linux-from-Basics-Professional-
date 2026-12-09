@@ -15,11 +15,15 @@
 - [Processes & Resources](./content/processes-resources.md)
 - [Foundations Capstone — Local Incident Triage](./content/foundations-capstone.md)
 - [systemd (Linux Admin II core)](./content/systemd.md)
+- [Scheduled Tasks & Reliable Automation](./content/scheduled-automation.md)
 - [Networking (ops + troubleshooting)](./content/networking.md)
 - [Storage (disks, mounts)](./content/storage.md)
 - [Packages (Debian/Ubuntu)](./content/packages.md)
 - [Security & Access](./content/security-access.md)
+- [Logging & Operational Evidence](./content/logging-observability.md)
+- [Backup, Recovery & Maintenance](./content/backup-recovery.md)
 - [Troubleshooting playbook (fast)](./content/troubleshooting.md)
+- [Professional Administration Capstone](./content/administration-capstone.md)
 
 ## Security specialization (authorized testing)
 

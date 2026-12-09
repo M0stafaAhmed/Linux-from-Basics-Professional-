@@ -22,3 +22,8 @@ Methods: ART-DESIGN-01 (hierarchy, restrained palette, compare alternatives), ED
 ## Phase 3 curriculum expansion
 
 The foundation area now includes system model, Bash fundamentals and a cumulative capstone. Counts are generated from the manifest and content; earlier numerical baseline values in this document are historical. The Phase 2 visual system is retained. Lessons follow objectives, concepts, worked examples, expected results, independent tasks, answer keys and primary references. The capstone is unprivileged, synthetic and local; no learning-outcome certification is claimed.
+
+
+## Phase 4 professional administration
+
+Six existing administration modules expanded; four additional operational modules. The shared interface and foundation content remain unchanged. Lessons emphasize evidence-first diagnosis, explicit authorized scope, version-dependent behavior, controlled change, positive/negative checks and recovery. Manager-dependent and privileged VM exercises are distinguished from unprivileged portable labs. The capstone rubric is instructional, not certification.
