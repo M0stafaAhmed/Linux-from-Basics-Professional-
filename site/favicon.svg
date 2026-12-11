@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Linux Administration</title>
+  <rect x="3" y="3" width="58" height="58" rx="13" fill="#22262c" stroke="#d9b77c" stroke-width="3"/>
+  <path d="M17 22 29 32 17 42M34 42h15" fill="none" stroke="#d9b77c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
